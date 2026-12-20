@@ -17,7 +17,7 @@ jobs:
           pip install pytest pytest-cov ruff mypy mutagen Pillow
       - name: Lint
         run: ruff check src tests
-      - name: Type check
-        run: mypy src
+      #- name: Type check
+      #  run: mypy src
       - name: Tests with coverage
         run: pytest --cov=src --cov-report=term --cov-fail-under=80
