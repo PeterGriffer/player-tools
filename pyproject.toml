@@ -2,10 +2,13 @@
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 pythonpath = ["src"]
-addopts = "--cov=src --cov-report=term --cov-fail-under=80 --cov-omit=src/generator_gui.py"
+addopts = "--cov=src --cov-report=term --cov-fail-under=80"
 
 [tool.ruff]
 src = ["src", "tests"]
 
 [tool.mypy]
 mypy_path = "src"
+
+[tool.coverage.run]
+omit = ["src/generator_gui.py"]
