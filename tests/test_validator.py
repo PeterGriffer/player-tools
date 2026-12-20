@@ -47,9 +47,11 @@ def test_duplicate_name(tmp_path):
 
 
 def test_bad_bmp_size(tmp_path):
+    mp3 = tmp_path / "t.mp3"
+    mp3.write_bytes(b"\x00" * 1024)
     bmp = tmp_path / "t.bmp"
     Image.new("RGB", (64, 64)).save(bmp, format="BMP")
-    track = Track(file_name="t", mp3_path=str(tmp_path / "t.mp3"),
+    track = Track(file_name="t", mp3_path=str(mp3),
                   bmp_path=str(bmp), title="T", artist="A", duration_sec=100)
     assert "BAD_BMP_SIZE" in _codes(validate_track(track, set()))
 

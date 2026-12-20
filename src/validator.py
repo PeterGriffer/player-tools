@@ -7,7 +7,10 @@ from models import Track, ValidationError
 
 def validate_track(track: Track, seen_names: set) -> list[ValidationError]:
     errors = []
-
+    
+    if not track.bmp_path or not os.path.isfile(track.bmp_path):
+        errors.append(ValidationError(track.file_name, "MISSING_BMP", "Обложка не найдена"))
+        
     if not track.mp3_path or not os.path.isfile(track.mp3_path):
         errors.append(ValidationError(track.file_name, "MISSING_MP3", "MP3-файл не найден"))
 

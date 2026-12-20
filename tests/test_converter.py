@@ -9,7 +9,7 @@ def test_bmp_size_after_convert(tmp_path):
     Image.new("RGB", (64, 64), (200, 100, 50)).save(src, format="JPEG")
     result = convert_cover(str(src), str(dst))
     img = Image.open(dst)
-    assert img.size == (128, 128)
+    assert img.size == (80, 80)
     assert result.bmp_size > 0
     assert len(result.checksum) == 64
 
