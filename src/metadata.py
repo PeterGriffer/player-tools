@@ -1,11 +1,13 @@
 import csv
 import os
-from typing import Optional
+
+from mutagen import MutagenError
+
 from models import Track, ValidationError
 
 try:
-    from mutagen.mp3 import MP3
     from mutagen.id3 import ID3
+    from mutagen.mp3 import MP3
     MUTAGEN_AVAILABLE = True
 except ImportError:
     MUTAGEN_AVAILABLE = False
@@ -44,7 +46,7 @@ def _parse_filename(file_name: str) -> tuple[str, str]:
     return file_name, "Unknown"
 
 
-def extract_metadata(track: Track, csv_map: Optional[dict] = None) -> list[ValidationError]:
+def extract_metadata(track: Track, csv_map: dict | None = None) -> list[ValidationError]:
     """Заполняет track.title, track.artist, track.duration_sec, track.metadata_source.
     Возвращает список ошибок (пустой — успех)."""
     errors = []
@@ -57,7 +59,7 @@ def extract_metadata(track: Track, csv_map: Optional[dict] = None) -> list[Valid
             tags = ID3(track.mp3_path)
             title = str(tags.get("TIT2", "")).strip()
             artist = str(tags.get("TPE1", "")).strip()
-        except Exception:
+        except (MutagenError, OSError, KeyError, ValueError):
             title = artist = ""
 
     if title and artist and not _is_placeholder(title) and not _is_placeholder(artist):
@@ -76,8 +78,8 @@ def extract_metadata(track: Track, csv_map: Optional[dict] = None) -> list[Valid
     if MUTAGEN_AVAILABLE:
         try:
             audio = MP3(track.mp3_path)
-            track.duration_sec = int(round(audio.info.length))
-        except Exception:
+            track.duration_sec = round(audio.info.length)
+        except (MutagenError, OSError, ValueError):
             track.duration_sec = 0
             errors.append(ValidationError(
                 track.file_name, "BAD_DURATION", "Не удалось вычислить длительность"))

@@ -1,5 +1,5 @@
-import os
 from pathlib import Path
+
 from cli import build_cartridge
 
 GOLDEN_DIR = Path(__file__).parent / "golden"

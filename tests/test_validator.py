@@ -2,7 +2,7 @@ import pytest
 from PIL import Image
 
 from models import Track
-from validator import validate_track, validate_all
+from validator import validate_all, validate_track
 
 
 def _codes(errors):

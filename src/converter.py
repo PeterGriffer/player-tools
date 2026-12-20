@@ -1,7 +1,8 @@
 import hashlib
-import os
 import struct
+
 from PIL import Image, ImageEnhance
+
 from models import CoverResult
 
 
@@ -78,7 +79,7 @@ def _apply_params(img: Image.Image, brightness=1.0, contrast=1.0,
     if abs(saturation - 1.0) > 1e-3:
         img = ImageEnhance.Color(img).enhance(saturation)
     if abs(gamma - 1.0) > 1e-3:
-        lut = [min(255, int(round(255 * ((i / 255.0) ** (1.0 / gamma))))) for i in range(256)]
+        lut = [min(255, round(255 * ((i / 255.0) ** (1.0 / gamma)))) for i in range(256)]
         img = img.point(lut * 3)
     if invert:
         img = Image.eval(img, lambda p: 255 - p)

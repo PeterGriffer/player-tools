@@ -1,5 +1,3 @@
-import os
-from models import Track
 from writer import write_cartridge
 
 

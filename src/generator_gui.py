@@ -1,7 +1,7 @@
 import os
 import threading
 import tkinter as tk
-from tkinter import ttk, filedialog, messagebox
+from tkinter import filedialog, messagebox, ttk
 
 from cli import build_cartridge
 from scanner import SourceNotFoundError
@@ -22,7 +22,7 @@ class GeneratorApp:
         self._build_ui()
 
     def _build_ui(self):
-        pad = dict(padx=8, pady=4)
+        pad = {"padx": 8, "pady": 4}
 
         # Исходная папка
         row = ttk.Frame(self.root)
@@ -131,7 +131,7 @@ class GeneratorApp:
             except SourceNotFoundError as e:
                 self.root.after(0, self._on_error, str(e))
                 return
-            except Exception as e:
+            except Exception as e: # noqa: BLE001 — последний рубеж в потоке
                 self.root.after(0, self._on_error, f"{type(e).__name__}: {e}")
                 return
             self.root.after(0, self._on_done, result)

@@ -1,6 +1,7 @@
 import sqlite3
-from models import BuildResult, CoverResult, ValidationError
+
 from journal import init_db, log_to_journal
+from models import BuildResult, CoverResult, ValidationError
 
 
 def test_log_creates_records(tmp_path, sample_track):

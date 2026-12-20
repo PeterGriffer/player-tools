@@ -1,5 +1,6 @@
 from PIL import Image
-from converter import convert_cover, save_bmp, rgb_to_rgb565, rgb565_to_image
+
+from converter import convert_cover, rgb565_to_image, rgb_to_rgb565, save_bmp
 
 
 def test_bmp_size_after_convert(tmp_path):

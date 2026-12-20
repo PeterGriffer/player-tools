@@ -1,5 +1,6 @@
 import pytest
-from scanner import scan_source, SourceNotFoundError
+
+from scanner import SourceNotFoundError, scan_source
 
 
 def test_source_not_found(tmp_path):

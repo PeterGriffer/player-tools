@@ -1,13 +1,10 @@
-import os
-import struct
+import sys
+from pathlib import Path
+
 import pytest
 from PIL import Image
 
 from models import Track
-
-
-import sys
-from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 

@@ -1,6 +1,7 @@
 import pytest
+
 from models import Track
-from playlist import build_playlist_lines, BadFieldSeparatorError
+from playlist import BadFieldSeparatorError, build_playlist_lines
 
 
 def _track(title="T", artist="A", duration=100, file_name="track1"):

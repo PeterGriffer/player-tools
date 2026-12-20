@@ -1,6 +1,5 @@
-import pytest
+from metadata import _parse_filename, extract_metadata, load_csv_map
 from models import Track
-from metadata import extract_metadata, load_csv_map, _parse_filename
 
 
 def test_parse_filename_with_separator():

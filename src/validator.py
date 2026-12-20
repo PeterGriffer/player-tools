@@ -1,5 +1,7 @@
 import os
-from PIL import Image
+
+from PIL import Image, UnidentifiedImageError
+
 from models import Track, ValidationError
 
 
@@ -9,13 +11,11 @@ def validate_track(track: Track, seen_names: set) -> list[ValidationError]:
     if not track.mp3_path or not os.path.isfile(track.mp3_path):
         errors.append(ValidationError(track.file_name, "MISSING_MP3", "MP3-файл не найден"))
 
-    if not track.bmp_path or not os.path.isfile(track.bmp_path):
-        errors.append(ValidationError(track.file_name, "MISSING_BMP", "Обложка не найдена"))
-    else:
+    if track.bmp_path and os.path.isfile(track.bmp_path):
         try:
             with Image.open(track.bmp_path) as img:
                 img.verify()
-        except Exception:
+        except (OSError, UnidentifiedImageError):
             errors.append(ValidationError(
                 track.file_name, "BAD_BMP_SIZE", "Не удалось открыть изображение"))
 

@@ -1,18 +1,19 @@
 import argparse
 import datetime
 import os
-from models import BuildResult
-from scanner import scan_source, SourceNotFoundError
-from metadata import extract_metadata, load_csv_map
-from validator import validate_all
+
 from converter import convert_cover
-from playlist import build_playlist_lines
-from writer import write_cartridge
 from journal import log_to_journal
+from metadata import extract_metadata, load_csv_map
+from models import BuildResult
+from playlist import build_playlist_lines
+from scanner import SourceNotFoundError, scan_source
+from validator import validate_all
+from writer import write_cartridge
 
 
 def build_cartridge(source_folder: str, sd_path: str,
-                    db_path: str, csv_path: str = None,
+                    db_path: str, csv_path: str | None = None,
                     with_header: bool = False) -> BuildResult:
     result = BuildResult()
 
